@@ -444,7 +444,7 @@
 
                                 @elseif(($item['action_type'] ?? '') === 'modal_inquiry')
                                     <!-- Inquiry Modal Action -->
-                                    <button @click="openInquiry('{{ addslashes($item['title']) }}')"
+                                    <button @click="openInquiry({{ \Illuminate\Support\Js::from($item['title']) }})"
                                             class="group block w-full py-4 sm:py-5 px-4 border transition-all duration-200 active:scale-[0.99] shadow-xs cursor-pointer text-center hover:opacity-90"
                                             style="background-color: var(--theme-btn-bg); border-color: var(--theme-btn-border); color: var(--theme-btn-text);">
                                         <span class="block font-display font-medium text-[15px] sm:text-base leading-snug tracking-wide"
@@ -473,7 +473,7 @@
 
                                 @elseif(($item['action_type'] ?? '') === 'modal_detail')
                                     <!-- Detail Modal Action -->
-                                    <button @click="openDetail('{{ addslashes($item['title']) }}', '{{ addslashes($item['badge'] ?? '') }}', '{{ addslashes($item['subtitle'] ?? '') }}', '{{ addslashes($item['detail_content'] ?? '') }}')"
+                                    <button @click="openDetail({{ \Illuminate\Support\Js::from($item['title']) }}, {{ \Illuminate\Support\Js::from($item['badge'] ?? '') }}, {{ \Illuminate\Support\Js::from($item['subtitle'] ?? '') }}, {{ \Illuminate\Support\Js::from($item['detail_content'] ?? '') }})"
                                             class="group block w-full py-4 sm:py-5 px-4 border transition-all duration-200 active:scale-[0.99] shadow-xs cursor-pointer text-center hover:opacity-90"
                                             style="background-color: var(--theme-btn-bg); border-color: var(--theme-btn-border); color: var(--theme-btn-text);">
                                         <span class="block font-display font-medium text-[15px] sm:text-base leading-snug tracking-wide"
@@ -566,7 +566,8 @@
             </button>
 
             <div class="text-left mb-5">
-                <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 mb-2 font-mono">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold mb-2 font-mono"
+                      style="background-color: var(--theme-primary-light); color: var(--theme-primary);">
                     Official KIW Booking
                 </span>
                 <h3 class="font-display text-lg font-bold text-slate-900">Jadwalkan Survei / Konsultasi</h3>
@@ -614,7 +615,8 @@
 
                 <div class="pt-2">
                     <button type="submit"
-                            class="w-full py-3 px-4 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold text-xs transition-all shadow-md active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer">
+                            class="w-full py-3 px-4 rounded-xl hover:opacity-90 text-white font-bold text-xs transition-all shadow-md active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+                            style="background-color: var(--theme-primary);">
                         <i data-lucide="send" class="w-4 h-4"></i>
                         <span>Kirim Permintaan ke WhatsApp Official</span>
                     </button>
@@ -644,7 +646,9 @@
 
             <div class="text-left">
                 <div class="flex items-center gap-2 mb-2">
-                    <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 font-mono" x-text="activeDetail.badge || 'Spesifikasi'"></span>
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold font-mono"
+                          style="background-color: var(--theme-primary-light); color: var(--theme-primary);"
+                          x-text="activeDetail.badge || 'Spesifikasi'"></span>
                     <span class="text-[10px] text-slate-400 font-semibold tracking-wider uppercase">KIW COMMERCIAL ESTATE</span>
                 </div>
                 <h3 class="font-display text-lg font-bold text-slate-900 leading-tight" x-text="activeDetail.title"></h3>
@@ -654,7 +658,8 @@
 
                 <div class="mt-6 flex items-center gap-2">
                     <button @click="detailModalOpen = false; openInquiry(activeDetail.title)"
-                            class="flex-1 py-2.5 px-3 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                            class="flex-1 py-2.5 px-3 rounded-xl hover:opacity-90 text-white font-semibold text-xs transition-opacity flex items-center justify-center gap-1.5 cursor-pointer"
+                            style="background-color: var(--theme-primary);">
                         <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
                         <span>Jadwalkan Survei</span>
                     </button>

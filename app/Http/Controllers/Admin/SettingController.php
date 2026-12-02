@@ -51,6 +51,11 @@ class SettingController extends Controller
 
         // Handle logo upload
         if ($request->hasFile('logo_file')) {
+            $oldLogo = SiteSetting::get('logo');
+            if ($oldLogo && str_starts_with($oldLogo, 'assets/logo_') && file_exists(public_path($oldLogo))) {
+                @unlink(public_path($oldLogo));
+            }
+
             $file = $request->file('logo_file');
             $filename = 'logo_' . time() . '.' . $file->getClientOriginalExtension();
             $file->move(public_path('assets'), $filename);
