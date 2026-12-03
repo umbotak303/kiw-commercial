@@ -20,9 +20,10 @@ return [
         'logo' => 'assets/logo kiw.png',
         'footer_badge' => 'KIW COMMERCIAL • INDUSTRIAL ESTATE',
         
-        'theme_bg' => '#0b1528',
-        'theme_card' => '#111e38',
-        'theme_primary' => '#0284c7',
+        'theme_style' => 'corporate_light',
+        'theme_bg' => '#f5f7fb',
+        'theme_card' => '#ffffff',
+        'theme_primary' => '#1d55cf',
         'theme_accent' => '#38bdf8',
         'theme_emerald' => '#10b981',
     ],

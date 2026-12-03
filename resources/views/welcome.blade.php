@@ -22,10 +22,28 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @php
-        $themeStyle = $settings['theme_style'] ?? 'corporate_navy';
+        $themeStyle = $settings['theme_style'] ?? 'corporate_light';
 
         // Definisi konfigurasi warna tiap preset tema
         $themePalettes = [
+            'corporate_light' => [
+                'bg_body' => '#f5f7fb',
+                'card_bg' => '#ffffff',
+                'card_text' => '#0f172a',
+                'card_border' => '#1d55cf',
+                'primary' => '#1d55cf',
+                'primary_hover' => '#1649c9',
+                'primary_light' => '#eff6ff',
+                'primary_border' => '#bfdbfe',
+                'button_bg' => '#f8fafc',
+                'button_text' => '#1e293b',
+                'button_border' => '#cbd5e1',
+                'accent_grad' => 'from-[#1342b8] via-[#1d55cf] to-[#38bdf8]',
+                'glow1' => 'rgba(29, 85, 207, 0.07)',
+                'glow2' => 'rgba(56, 189, 248, 0.08)',
+                'card_radius' => 'rounded-[20px]',
+                'is_dark' => false,
+            ],
             'maroon_gold' => [
                 'bg_body' => '#181f2a',
                 'card_bg' => '#3a0e05',
@@ -154,7 +172,7 @@
             ],
         ];
 
-        $currentTheme = $themePalettes[$themeStyle] ?? $themePalettes['corporate_navy'];
+        $currentTheme = $themePalettes[$themeStyle] ?? $themePalettes['corporate_light'];
 
         // Overrides kustom dari database settings
         if (!empty($settings['theme_primary'])) {
@@ -227,9 +245,9 @@
                 max-height: 890px;
                 min-height: 700px;
                 max-width: 420px;
-                border-radius: var(--theme-card-radius, 32px) !important;
+                border-radius: var(--theme-card-radius, 20px) !important;
                 border-width: 1px !important;
-                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4) !important;
+                box-shadow: {{ !($currentTheme['is_dark'] ?? true) ? '0 20px 45px -15px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.05)' : '0 25px 50px -12px rgba(0, 0, 0, 0.4)' }} !important;
                 margin: auto;
             }
         }
@@ -259,7 +277,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen text-slate-800 antialiased selection:bg-amber-600 selection:text-white flex items-center justify-center p-0 md:p-6 lg:p-8"
+<body class="min-h-screen text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex items-center justify-center p-0 md:p-6 lg:p-8"
       @keydown.arrow-right.window="nextSlide()"
       @keydown.arrow-left.window="prevSlide()"
       x-data="{
@@ -362,22 +380,30 @@
       }">
 
     <!-- FULL CARD CONTAINER (Mobile Fullscreen / Desktop Phone Frame) -->
-    <main class="main-card-frame rounded-none md:{{ $currentTheme['card_radius'] ?? 'rounded-[28px]' }} relative overflow-hidden flex flex-col justify-between select-none md:shadow-2xl md:border md:ring-1 md:ring-black/40"
-          style="background-color: var(--theme-card-bg); color: var(--theme-card-text); border-color: var(--theme-card-border);">
+    <main class="main-card-frame rounded-none md:{{ $currentTheme['card_radius'] ?? 'rounded-[20px]' }} relative overflow-hidden flex flex-col justify-between select-none md:border {{ !($currentTheme['is_dark'] ?? true) ? 'md:border-slate-200/90' : 'md:ring-1 md:ring-black/40' }}"
+          style="background-color: var(--theme-card-bg); color: var(--theme-card-text); {{ ($currentTheme['is_dark'] ?? true) ? 'border-color: var(--theme-card-border);' : '' }}">
 
-        <!-- FLOATING SIDE NAVIGATION ARROWS (Sesuai [Image 1]) -->
+        <!-- Top Accent Ribbon (Clean Enterprise SaaS Signature) -->
+        <div class="w-full h-1.5 shrink-0 bg-gradient-to-r {{ $currentTheme['accent_grad'] ?? 'from-[#1342b8] via-[#1d55cf] to-[#38bdf8]' }}"></div>
+
+        <!-- FLOATING SIDE NAVIGATION ARROWS -->
         @if(count($slides) > 1)
+            @php
+                $arrowBtnClass = !($currentTheme['is_dark'] ?? true)
+                    ? 'bg-white/95 hover:bg-white text-slate-700 hover:text-[#1d55cf] border border-slate-200/90 shadow-lg shadow-slate-200/70'
+                    : 'bg-black/60 hover:bg-black/90 text-white border border-white/15 shadow-2xl';
+            @endphp
             <!-- Left Arrow (Prev Slide) -->
             <button @click="prevSlide()"
                     aria-label="Slide Sebelumnya"
-                    class="absolute left-1.5 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center shadow-2xl border border-white/15 transition-all duration-200 hover:scale-105 active:scale-95 z-30 cursor-pointer">
+                    class="absolute left-1.5 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full {{ $arrowBtnClass }} flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 z-30 cursor-pointer">
                 <i data-lucide="chevron-left" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </button>
 
             <!-- Right Arrow (Next Slide) -->
             <button @click="nextSlide()"
                     aria-label="Slide Berikutnya"
-                    class="absolute right-1.5 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center shadow-2xl border border-white/15 transition-all duration-200 hover:scale-105 active:scale-95 z-30 cursor-pointer">
+                    class="absolute right-1.5 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full {{ $arrowBtnClass }} flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 z-30 cursor-pointer">
                 <i data-lucide="chevron-right" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </button>
         @endif
@@ -403,28 +429,28 @@
                         <div class="w-full flex flex-col items-center text-center shrink-0">
                             
                             <!-- Circular White Logo Badge -->
-                            <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-white shadow-xl flex items-center justify-center p-5 sm:p-6 mx-auto border-2 border-[var(--theme-card-border)]/40 shrink-0 overflow-hidden select-none">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white shadow-md flex items-center justify-center p-4 sm:p-5 mx-auto border border-slate-200/80 shrink-0 overflow-hidden select-none">
                                 <img src="{{ asset($settings['logo'] ?? 'assets/logo kiw.png') }}"
                                      alt="{{ $settings['name'] ?? 'Logo' }}"
                                      class="w-full h-full object-contain select-none pointer-events-none">
                             </div>
 
                             <!-- Main Card Title -->
-                            <h1 class="font-display font-bold text-2xl sm:text-3xl tracking-wider text-center uppercase mt-6 mb-2 leading-tight"
+                            <h1 class="font-display font-bold text-xl sm:text-2xl tracking-wider text-center uppercase mt-5 mb-1.5 leading-tight"
                                 style="color: var(--theme-card-text);">
                                 {{ $slide['title'] }}
                             </h1>
 
                             <!-- Subtitle / Slide Prompt -->
                             @if(!empty($slide['subtitle']))
-                                <p class="font-display font-medium text-xs sm:text-[13px] tracking-[0.16em] text-center uppercase mb-3"
-                                    style="color: var(--theme-card-text); opacity: 0.9;">
+                                <p class="font-display font-medium text-xs sm:text-[13px] tracking-[0.14em] text-center uppercase mb-3"
+                                    style="color: var(--theme-card-text); opacity: 0.75;">
                                     {{ $slide['subtitle'] }}
                                 </p>
                             @endif
 
-                            <!-- Solid Divider Bar (Sesuai [Image 1]) -->
-                            <div class="w-4/5 max-w-[260px] h-3 sm:h-3.5 mx-auto mb-6 shadow-xs"
+                            <!-- Solid Divider Bar -->
+                            <div class="w-3/4 max-w-[220px] h-1.5 rounded-full mx-auto mb-6 shadow-2xs"
                                  style="background-color: var(--theme-card-border);"></div>
                         </div>
 
@@ -434,7 +460,7 @@
                                 @if(($item['action_type'] ?? '') === 'whatsapp')
                                     <!-- WhatsApp Action -->
                                     <a href="{{ $item['url'] }}" target="_blank"
-                                       class="group block w-full py-4 sm:py-5 px-4 border transition-all duration-200 active:scale-[0.99] shadow-xs cursor-pointer text-center hover:opacity-90"
+                                       class="group block w-full py-3.5 sm:py-4 px-4 rounded-xl border transition-all duration-200 active:scale-[0.99] shadow-2xs cursor-pointer text-center hover:shadow-sm hover:-translate-y-0.5"
                                        style="background-color: var(--theme-btn-bg); border-color: var(--theme-btn-border); color: var(--theme-btn-text);">
                                         <span class="block font-display font-medium text-[15px] sm:text-base leading-snug tracking-wide"
                                               style="color: var(--theme-btn-text);">
@@ -445,7 +471,7 @@
                                 @elseif(($item['action_type'] ?? '') === 'modal_inquiry')
                                     <!-- Inquiry Modal Action -->
                                     <button @click="openInquiry({{ \Illuminate\Support\Js::from($item['title']) }})"
-                                            class="group block w-full py-4 sm:py-5 px-4 border transition-all duration-200 active:scale-[0.99] shadow-xs cursor-pointer text-center hover:opacity-90"
+                                            class="group block w-full py-3.5 sm:py-4 px-4 rounded-xl border transition-all duration-200 active:scale-[0.99] shadow-2xs cursor-pointer text-center hover:shadow-sm hover:-translate-y-0.5"
                                             style="background-color: var(--theme-btn-bg); border-color: var(--theme-btn-border); color: var(--theme-btn-text);">
                                         <span class="block font-display font-medium text-[15px] sm:text-base leading-snug tracking-wide"
                                               style="color: var(--theme-btn-text);">
@@ -463,7 +489,7 @@
                                         }
                                     @endphp
                                     <a href="{{ $callUrl }}"
-                                       class="group block w-full py-4 sm:py-5 px-4 border transition-all duration-200 active:scale-[0.99] shadow-xs cursor-pointer text-center hover:opacity-90"
+                                       class="group block w-full py-3.5 sm:py-4 px-4 rounded-xl border transition-all duration-200 active:scale-[0.99] shadow-2xs cursor-pointer text-center hover:shadow-sm hover:-translate-y-0.5"
                                        style="background-color: var(--theme-btn-bg); border-color: var(--theme-btn-border); color: var(--theme-btn-text);">
                                         <span class="block font-display font-medium text-[15px] sm:text-base leading-snug tracking-wide"
                                               style="color: var(--theme-btn-text);">
@@ -474,7 +500,7 @@
                                 @elseif(($item['action_type'] ?? '') === 'modal_detail')
                                     <!-- Detail Modal Action -->
                                     <button @click="openDetail({{ \Illuminate\Support\Js::from($item['title']) }}, {{ \Illuminate\Support\Js::from($item['badge'] ?? '') }}, {{ \Illuminate\Support\Js::from($item['subtitle'] ?? '') }}, {{ \Illuminate\Support\Js::from($item['detail_content'] ?? '') }})"
-                                            class="group block w-full py-4 sm:py-5 px-4 border transition-all duration-200 active:scale-[0.99] shadow-xs cursor-pointer text-center hover:opacity-90"
+                                            class="group block w-full py-3.5 sm:py-4 px-4 rounded-xl border transition-all duration-200 active:scale-[0.99] shadow-2xs cursor-pointer text-center hover:shadow-sm hover:-translate-y-0.5"
                                             style="background-color: var(--theme-btn-bg); border-color: var(--theme-btn-border); color: var(--theme-btn-text);">
                                         <span class="block font-display font-medium text-[15px] sm:text-base leading-snug tracking-wide"
                                               style="color: var(--theme-btn-text);">
@@ -491,7 +517,7 @@
                                         }
                                     @endphp
                                     <a href="{{ $mailUrl }}"
-                                       class="group block w-full py-4 sm:py-5 px-4 border transition-all duration-200 active:scale-[0.99] shadow-xs cursor-pointer text-center hover:opacity-90"
+                                       class="group block w-full py-3.5 sm:py-4 px-4 rounded-xl border transition-all duration-200 active:scale-[0.99] shadow-2xs cursor-pointer text-center hover:shadow-sm hover:-translate-y-0.5"
                                        style="background-color: var(--theme-btn-bg); border-color: var(--theme-btn-border); color: var(--theme-btn-text);">
                                         <span class="block font-display font-medium text-[15px] sm:text-base leading-snug tracking-wide"
                                               style="color: var(--theme-btn-text);">
@@ -502,7 +528,7 @@
                                 @else
                                     <!-- Maps / External Link Action -->
                                     <a href="{{ $item['url'] }}" target="_blank"
-                                       class="group block w-full py-4 sm:py-5 px-4 border transition-all duration-200 active:scale-[0.99] shadow-xs cursor-pointer text-center hover:opacity-90"
+                                       class="group block w-full py-3.5 sm:py-4 px-4 rounded-xl border transition-all duration-200 active:scale-[0.99] shadow-2xs cursor-pointer text-center hover:shadow-sm hover:-translate-y-0.5"
                                        style="background-color: var(--theme-btn-bg); border-color: var(--theme-btn-border); color: var(--theme-btn-text);">
                                         <span class="block font-display font-medium text-[15px] sm:text-base leading-snug tracking-wide"
                                               style="color: var(--theme-btn-text);">
@@ -580,25 +606,25 @@
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Nama Lengkap *</label>
                     <input type="text" x-model="form.name" required placeholder="Contoh: Budi Santoso"
-                           class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-amber-600 focus:bg-white transition-all text-xs">
+                           class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:bg-white transition-all text-xs">
                 </div>
 
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Nama Perusahaan / Bisnis</label>
                     <input type="text" x-model="form.company" placeholder="Contoh: PT Manufaktur Bersama"
-                           class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-amber-600 focus:bg-white transition-all text-xs">
+                           class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:bg-white transition-all text-xs">
                 </div>
 
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Nomor WhatsApp Aktif *</label>
                     <input type="tel" x-model="form.phone" required placeholder="Contoh: 0812-3456-7890"
-                           class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-amber-600 focus:bg-white transition-all text-xs">
+                           class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:bg-white transition-all text-xs">
                 </div>
 
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Pilihan Unit / Minat Fasilitas</label>
                     <select x-model="form.interest"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-amber-600 focus:bg-white transition-all text-xs">
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:bg-white transition-all text-xs">
                         <option value="Kavling Industri Siap Bangun">Kavling Industri Siap Bangun (1 - 10 Ha)</option>
                         <option value="Sewa Bangunan Pabrik Siap Pakai (SFB)">Sewa Bangunan Pabrik Siap Pakai (SFB)</option>
                         <option value="Gudang Komersial & Pusat Distribusi">Gudang Komersial & Pusat Distribusi</option>
@@ -610,7 +636,7 @@
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Catatan Tambahan / Luas yang Dibutuhkan</label>
                     <textarea x-model="form.message" rows="2" placeholder="Tuliskan estimasi luas lahan atau kebutuhan daya listrik industri Anda..."
-                              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-800 focus:outline-none focus:border-amber-600 focus:bg-white transition-all text-xs"></textarea>
+                              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:bg-white transition-all text-xs"></textarea>
                 </div>
 
                 <div class="pt-2">

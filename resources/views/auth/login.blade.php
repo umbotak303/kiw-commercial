@@ -18,33 +18,34 @@
         .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
-<body class="desktop-bg-pattern min-h-screen flex items-center justify-center p-4 sm:p-6 text-slate-800 antialiased relative overflow-x-hidden selection:bg-purple-600 selection:text-white"
+<body class="desktop-bg-pattern min-h-screen flex items-center justify-center p-4 sm:p-6 text-slate-800 antialiased relative overflow-x-hidden selection:bg-blue-600 selection:text-white"
       x-data="{ showPassword: false }">
 
-    <!-- Ambient Glow Decorative Elements -->
-    <div class="fixed top-1/4 -left-32 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="fixed bottom-1/4 -right-32 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- Ambient Glow Decorative Elements (Cool Cobalt & Sky) -->
+    <div class="fixed top-1/4 -left-32 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-1/4 -right-32 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="w-full max-w-[460px] relative z-10">
+    <div class="w-full max-w-[440px] relative z-10">
 
         <!-- Top Header: Official Logo & Brand Identity -->
         <div class="text-center mb-6">
             <a href="{{ route('home') }}" class="inline-flex flex-col items-center group">
-                <div class="w-20 h-20 rounded-2xl p-[1.5px] bg-blue-600 shadow-lg shadow-blue-600/20 flex items-center justify-center mb-3 transition-all duration-300 group-hover:scale-105">
-                    <div class="w-full h-full rounded-[14.5px] bg-white flex items-center justify-center p-2.5">
-                        <img src="{{ asset('assets/logo kiw.png') }}" alt="KIW Commercial" class="w-full h-full object-contain">
-                    </div>
+                <div class="w-16 h-16 rounded-2xl bg-white border border-slate-200/90 shadow-md shadow-slate-200/70 flex items-center justify-center mb-3 transition-all duration-300 group-hover:scale-105 p-2.5">
+                    <img src="{{ asset('assets/logo kiw.png') }}" alt="KIW Commercial" class="w-full h-full object-contain">
                 </div>
-                <h1 class="font-display text-2xl font-extrabold text-slate-900 tracking-tight">
+                <h1 class="font-display text-xl font-extrabold text-slate-900 tracking-tight">
                     KIW COMMERCIAL
                 </h1>
+                <p class="text-[11px] font-semibold tracking-widest uppercase text-[#1d55cf] mt-0.5">
+                    Admin Console
+                </p>
             </a>
         </div>
 
-        <!-- Premium Login Card -->
-        <div class="bg-white rounded-[28px] shadow-xl shadow-slate-200/60 border border-slate-200/80 p-7 sm:p-9 relative overflow-hidden">
-            <!-- Top Accent Line -->
-            <div class="absolute top-0 left-0 right-0 h-1.5 bg-blue-600"></div>
+        <!-- Clean Enterprise Login Card -->
+        <div class="kiw-surface rounded-2xl shadow-xl shadow-slate-200/60 p-7 sm:p-8 relative overflow-hidden">
+            <!-- Top Accent Line (Cobalt-to-Royal Gradient) -->
+            <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#1342b8] via-[#1d55cf] to-[#38bdf8]"></div>
 
             <div class="mb-6">
                 <h2 class="text-lg font-bold text-slate-900 font-display">Masuk Administrator</h2>
@@ -114,7 +115,7 @@
                 <!-- Submit Button -->
                 <div class="pt-2">
                     <button type="submit"
-                            class="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs tracking-wide transition-all duration-200 shadow-md shadow-blue-600/25 hover:shadow-blue-600/35 active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer uppercase">
+                            class="w-full py-3.5 px-4 rounded-xl kiw-nav-active hover:opacity-95 text-white font-bold text-xs tracking-wide transition-all duration-200 active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer uppercase">
                         <span>Masuk ke Dashboard</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </button>

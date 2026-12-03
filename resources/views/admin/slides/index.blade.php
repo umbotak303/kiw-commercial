@@ -12,14 +12,14 @@
             <p class="text-xs text-slate-500 mt-1">Setiap kartu mewakili 1 bagian / kelompok layanan yang tampil bertumpuk (stacked cards) pada halaman utama.</p>
         </div>
         <a href="{{ route('admin.slides.create') }}"
-           class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/20 flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+           class="px-4 py-2.5 rounded-xl kiw-nav-active hover:opacity-95 text-white text-xs font-bold transition-all flex items-center gap-2 self-start sm:self-auto cursor-pointer">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Tambah Kartu Baru</span>
         </a>
     </div>
 
     <!-- Cards Table -->
-    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+    <div class="kiw-surface rounded-2xl overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs table-fixed min-w-[700px]">
                 <thead class="bg-slate-50/70 border-b border-slate-100 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">

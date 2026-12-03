@@ -30,15 +30,16 @@
         </div>
     </div>
 
-    <!-- CARD ITEMS / BUTTONS LIST PANEL (Exact Image 2) -->
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6">
+    <!-- CARD ITEMS / BUTTONS LIST PANEL -->
+    <div class="kiw-surface rounded-2xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#1342b8] via-[#1d55cf] to-[#38bdf8]"></div>
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
                 <h1 class="text-lg font-bold font-display text-slate-900">Tombol / Link Layanan pada Kartu Ini</h1>
                 <p class="text-xs text-slate-500 mt-0.5">Daftar item tombol yang muncul di kartu ketika pengunjung membuka halaman ini.</p>
             </div>
             <a href="{{ route('admin.slides.items.create', $slide) }}"
-               class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/20 flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+               class="px-5 py-2.5 rounded-xl kiw-nav-active hover:opacity-95 text-white text-xs font-bold transition-all flex items-center gap-2 self-start sm:self-auto cursor-pointer">
                 <i data-lucide="plus" class="w-4 h-4"></i>
                 <span>Tambah Tombol Baru</span>
             </a>

@@ -7,18 +7,30 @@
 <div class="w-full space-y-8"
      x-data="{
          activeTab: 'presets',
-         themeStyle: '{{ $settings['theme_style'] ?? 'corporate_navy' }}',
-         primaryColor: '{{ $settings['theme_primary'] ?? '#0ea5e9' }}',
-         bgColor: '{{ $settings['theme_bg'] ?? '#070d18' }}',
-         cardBg: '{{ $settings['theme_card_bg'] ?? '#0f172a' }}',
-         cardText: '{{ $settings['theme_card_text'] ?? '#f1f5f9' }}',
-         cardBorder: '{{ $settings['theme_card_border'] ?? '#0ea5e9' }}',
-         cardRadius: '{{ $settings['theme_card_radius'] ?? 'rounded-[28px]' }}',
-         buttonBg: '{{ $settings['theme_button_bg'] ?? 'rgba(0, 0, 0, 0.25)' }}',
-         buttonText: '{{ $settings['theme_button_text'] ?? '#f8fafc' }}',
-         buttonBorder: '{{ $settings['theme_button_border'] ?? '#0ea5e9' }}',
+         themeStyle: '{{ $settings['theme_style'] ?? 'corporate_light' }}',
+         primaryColor: '{{ $settings['theme_primary'] ?? '#1d55cf' }}',
+         bgColor: '{{ $settings['theme_bg'] ?? '#f5f7fb' }}',
+         cardBg: '{{ $settings['theme_card_bg'] ?? '#ffffff' }}',
+         cardText: '{{ $settings['theme_card_text'] ?? '#0f172a' }}',
+         cardBorder: '{{ $settings['theme_card_border'] ?? '#1d55cf' }}',
+         cardRadius: '{{ $settings['theme_card_radius'] ?? 'rounded-[20px]' }}',
+         buttonBg: '{{ $settings['theme_button_bg'] ?? '#f8fafc' }}',
+         buttonText: '{{ $settings['theme_button_text'] ?? '#1e293b' }}',
+         buttonBorder: '{{ $settings['theme_button_border'] ?? '#cbd5e1' }}',
 
          presets: {
+             corporate_light: {
+                 name: 'Clean Corporate Light',
+                 primary: '#1d55cf',
+                 bg: '#f5f7fb',
+                 card_bg: '#ffffff',
+                 card_text: '#0f172a',
+                 card_border: '#1d55cf',
+                 btn_bg: '#f8fafc',
+                 btn_text: '#1e293b',
+                 btn_border: '#cbd5e1',
+                 radius: 'rounded-[20px]'
+             },
              maroon_gold: {
                  name: 'Heritage Maroon & Gold (Full Card Style)',
                  primary: '#a67c2e',
@@ -108,7 +120,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             
             <!-- Left: Theme Presets & Color Customization (50% Symmetrical) -->
-            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+            <div class="kiw-surface rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#1342b8] via-[#1d55cf] to-[#38bdf8]"></div>
                 <div>
                     <!-- Header with Tabs Switcher -->
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-100">
@@ -141,9 +154,34 @@
                         </div>
                     </div>
 
-                    <!-- TAB 1: Theme Presets Cards Grid (2x2 Balanced) -->
+                    <!-- TAB 1: Theme Presets Cards Grid -->
                     <div x-show="activeTab === 'presets'" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-5 transition-all">
-                        
+
+                        <!-- Preset 0: Clean Corporate Light (Default Enterprise SaaS) -->
+                        <div @click="applyPreset('corporate_light')"
+                             :class="themeStyle === 'corporate_light' ? 'border-[#1d55cf] ring-2 ring-blue-500/20 bg-blue-50/25' : 'border-slate-200 hover:border-blue-300'"
+                             class="sm:col-span-2 p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between relative group">
+                            <input type="radio" value="corporate_light" class="sr-only" x-model="themeStyle">
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-slate-900">Clean Corporate Light</span>
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-[#1d55cf] border border-blue-200">Rekomendasi</span>
+                                    </div>
+                                    <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center" :class="themeStyle === 'corporate_light' ? 'border-[#1d55cf] bg-[#1d55cf]' : 'border-slate-300'">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-white" x-show="themeStyle === 'corporate_light'"></span>
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 leading-relaxed">Nuansa Clean Enterprise Light dengan latar cool slate, kartu putih bersih, dan aksen biru kobalt korporat.</p>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-md bg-[#f5f7fb] border border-slate-200 shadow-2xs" title="Cool Slate Canvas"></span>
+                                <span class="w-5 h-5 rounded-md bg-white border border-slate-200 shadow-2xs" title="Crisp White Card"></span>
+                                <span class="w-5 h-5 rounded-md bg-[#1d55cf] shadow-2xs" title="Cobalt Blue Primary"></span>
+                                <span class="w-5 h-5 rounded-md bg-[#38bdf8] shadow-2xs" title="Sky Accent"></span>
+                            </div>
+                        </div>
+
                         <!-- Preset 1: Heritage Maroon & Gold (Full Card Style) -->
                         <div @click="applyPreset('maroon_gold')"
                              :class="themeStyle === 'maroon_gold' ? 'border-amber-600 ring-2 ring-amber-500/20 bg-amber-50/20' : 'border-slate-200 hover:border-amber-300'"
@@ -352,7 +390,8 @@
             </div>
 
             <!-- Right: Real-time Live Mini-Card Preview (50% Symmetrical) -->
-            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+            <div class="kiw-surface rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#1342b8] via-[#1d55cf] to-[#38bdf8]"></div>
                 <div>
                     <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                         <div class="flex items-center gap-2">
@@ -437,7 +476,7 @@
 
                         <div class="text-center mt-2.5">
                             <span class="text-[10px] font-mono opacity-80"
-                                  :style="'color: ' + (themeStyle === 'white_purple' ? '#475569' : '#cbd5e1') + ';'">
+                                  :style="'color: ' + (['corporate_light', 'white_purple'].includes(themeStyle) ? '#475569' : '#cbd5e1') + ';'">
                                 Pratinjau tampilan kartu full-screen mobile
                             </span>
                         </div>
@@ -458,7 +497,7 @@
         </div>
 
         <!-- SECTION 2: PENGATURAN DESAIN KARTU (CARD STYLING) -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6">
+        <div class="kiw-surface rounded-2xl p-6 sm:p-8 space-y-6">
             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
                 <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
                     <i data-lucide="layers" class="w-5 h-5"></i>
@@ -541,7 +580,7 @@
         </div>
 
         <!-- SECTION 3: BRAND & IDENTITAS PERSEROAN -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6">
+        <div class="kiw-surface rounded-2xl p-6 sm:p-8 space-y-6">
             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
                 <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
                     <i data-lucide="building" class="w-5 h-5"></i>
@@ -618,7 +657,7 @@
                 Batal
             </a>
             <button type="submit"
-                    class="px-7 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-lg shadow-blue-600/25 active:scale-[0.99] flex items-center gap-2 cursor-pointer">
+                    class="px-7 py-3 rounded-xl kiw-nav-active hover:opacity-95 text-white text-xs font-bold transition-all active:scale-[0.99] flex items-center gap-2 cursor-pointer">
                 <i data-lucide="check" class="w-4 h-4"></i>
                 <span>Simpan Perubahan</span>
             </button>

@@ -4,7 +4,7 @@
 @section('header_title', 'Edit Tombol Layanan')
 
 @section('content')
-<div class="max-w-2xl space-y-6">
+<div class="w-full space-y-6">
 
     <div class="flex items-center gap-2 text-xs text-slate-500">
         <a href="{{ route('admin.slides.index') }}" class="hover:text-blue-700">Daftar Kartu</a>
@@ -14,7 +14,8 @@
         <span class="text-slate-800 font-semibold">{{ $item->title }}</span>
     </div>
 
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
+    <div class="kiw-surface rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#1342b8] via-[#1d55cf] to-[#38bdf8]"></div>
         <div class="mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
             <div>
                 <h1 class="text-lg font-bold font-display text-slate-900">Edit Tombol Layanan</h1>
@@ -90,7 +91,7 @@
                     Batal
                 </a>
                 <button type="submit"
-                        class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/20 active:scale-[0.99] flex items-center gap-2 cursor-pointer">
+                        class="px-6 py-2.5 rounded-xl kiw-nav-active hover:opacity-95 text-white text-xs font-bold transition-all active:scale-[0.99] flex items-center gap-2 cursor-pointer">
                     <i data-lucide="check" class="w-4 h-4"></i>
                     <span>Simpan Perubahan Tombol</span>
                 </button>

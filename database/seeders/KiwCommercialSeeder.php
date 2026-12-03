@@ -26,12 +26,16 @@ class KiwCommercialSeeder extends Seeder
             'website' => 'https://www.kiw.co.id',
             'logo' => 'assets/logo kiw.png',
             'footer_badge' => 'KIW COMMERCIAL • INDUSTRIAL ESTATE',
-            'theme_style' => 'corporate_navy',
-            'theme_primary' => '#0ea5e9',
-            'theme_bg' => '#0b1120',
-            'theme_card_bg' => '#0f172a',
-            'theme_card_text' => '#f1f5f9',
-            'theme_card_border' => '#1e293b',
+            'theme_style' => 'corporate_light',
+            'theme_primary' => '#1d55cf',
+            'theme_bg' => '#f5f7fb',
+            'theme_card_bg' => '#ffffff',
+            'theme_card_text' => '#0f172a',
+            'theme_card_border' => '#1d55cf',
+            'theme_card_radius' => 'rounded-[20px]',
+            'theme_button_bg' => '#f8fafc',
+            'theme_button_text' => '#1e293b',
+            'theme_button_border' => '#cbd5e1',
         ];
 
         foreach ($settings as $key => $val) {
