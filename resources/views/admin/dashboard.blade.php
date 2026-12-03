@@ -48,133 +48,80 @@
         </div>
     </div>
 
-    <!-- Compact Single-Row Info Cards Strip -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 items-stretch">
+    <!-- Compact 3-Card Info Strip -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-stretch">
 
-        <!-- Card 1 (Compact Hero): Total Kartu -->
-        <div class="col-span-2 sm:col-span-1 kiw-hero-gradient rounded-xl p-3.5 text-white flex flex-col justify-between relative overflow-hidden">
-            <div class="absolute -right-6 -top-6 w-20 h-20 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
-            <div class="relative z-10 flex items-start justify-between gap-2">
-                <div>
-                    <div class="text-[10px] font-bold tracking-wider uppercase text-blue-100/90">Total Kartu</div>
-                    <div class="font-display text-2xl font-extrabold tracking-tight mt-0.5 leading-none">{{ $totalSlides }}</div>
-                </div>
-                <a href="{{ route('home') }}" target="_blank"
-                   class="px-2 py-0.5 rounded-md bg-white/15 hover:bg-white/25 border border-white/20 text-[10px] font-semibold text-white inline-flex items-center gap-1 transition-colors shrink-0">
-                    <span>Live</span>
-                    <i data-lucide="arrow-up-right" class="w-2.5 h-2.5"></i>
-                </a>
-            </div>
-            <div class="relative z-10 mt-3 space-y-1.5">
-                <div class="w-full h-1 rounded-full bg-white/20 overflow-hidden">
-                    <div class="h-full rounded-full bg-white transition-all duration-500" style="width: {{ $activePercentage }}%;"></div>
-                </div>
-                <div class="flex items-center justify-between text-[10px] text-blue-100/90">
-                    <span class="inline-flex items-center gap-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        <span>{{ $activeSlidesCount }} tayang</span>
-                    </span>
-                    <span class="font-bold text-white">{{ $activePercentage }}%</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Card 2: Kartu Aktif (Amber) -->
-        <a href="{{ route('admin.slides.index') }}" class="kiw-kpi-card rounded-xl p-3.5 flex flex-col justify-between group">
-            <div class="absolute top-0 left-0 right-0 h-[2.5px] bg-amber-400"></div>
+        <!-- Card 1: Kartu Aktif (White + Cobalt Accent) -->
+        <a href="{{ route('admin.slides.index') }}" class="kiw-kpi-card rounded-xl p-4 flex flex-col justify-between group">
+            <div class="absolute top-0 left-0 right-0 h-[2.5px] bg-[#1d55cf]"></div>
             <div class="flex items-center justify-between">
-                <div class="w-6 h-6 rounded-lg bg-amber-50 border border-amber-100 text-amber-500 flex items-center justify-center">
+                <div class="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 text-[#1d55cf] flex items-center justify-center">
                     <i data-lucide="layers" class="w-3.5 h-3.5"></i>
                 </div>
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 ring-3 ring-amber-50"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1d55cf] ring-3 ring-blue-50"></span>
             </div>
             <div class="mt-2">
                 <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400">Kartu Aktif</div>
-                <div class="font-display text-xl font-bold text-slate-900 mt-0.5 leading-tight">{{ $activeSlidesCount }}</div>
+                <div class="font-display text-2xl font-bold text-slate-900 mt-0.5 leading-tight">{{ $activeSlidesCount }} <span class="text-xs font-medium text-slate-400">/ {{ $totalSlides }} kartu</span></div>
             </div>
             <div class="mt-2.5">
                 <div class="w-full h-1 rounded-full bg-slate-100 overflow-hidden">
-                    <div class="h-full rounded-full bg-amber-400" style="width: {{ $activePercentage }}%;"></div>
+                    <div class="h-full rounded-full bg-[#1d55cf] transition-all duration-500" style="width: {{ $activePercentage }}%;"></div>
                 </div>
                 <div class="text-[10px] text-slate-400 mt-1.5 flex items-center justify-between">
-                    <span>{{ $activePercentage }}% dari total</span>
-                    <span class="text-amber-600 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Kelola &rarr;</span>
+                    <span>{{ $activePercentage }}% kartu aktif</span>
+                    <span class="text-[#1d55cf] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Kelola &rarr;</span>
                 </div>
             </div>
         </a>
 
-        <!-- Card 3: Total Tombol (Sky Blue) -->
-        <a href="{{ route('admin.slides.index') }}" class="kiw-kpi-card rounded-xl p-3.5 flex flex-col justify-between group">
+        <!-- Card 2: Tombol Layanan (Sky Blue) -->
+        <a href="{{ route('admin.slides.index') }}" class="kiw-kpi-card rounded-xl p-4 flex flex-col justify-between group">
             <div class="absolute top-0 left-0 right-0 h-[2.5px] bg-sky-400"></div>
             <div class="flex items-center justify-between">
-                <div class="w-6 h-6 rounded-lg bg-sky-50 border border-sky-100 text-sky-500 flex items-center justify-center">
+                <div class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-100 text-sky-500 flex items-center justify-center">
                     <i data-lucide="link" class="w-3.5 h-3.5"></i>
                 </div>
                 <span class="w-1.5 h-1.5 rounded-full bg-sky-400 ring-3 ring-sky-50"></span>
             </div>
             <div class="mt-2">
                 <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400">Tombol Layanan</div>
-                <div class="font-display text-xl font-bold text-slate-900 mt-0.5 leading-tight">{{ $totalItems }}</div>
+                <div class="font-display text-2xl font-bold text-slate-900 mt-0.5 leading-tight">{{ $totalItems }}</div>
             </div>
             <div class="mt-2.5">
                 <div class="w-full h-1 rounded-full bg-slate-100 overflow-hidden">
                     <div class="h-full rounded-full bg-sky-400" style="width: {{ $totalItems > 0 ? min(100, $totalItems * 10) : 0 }}%;"></div>
                 </div>
                 <div class="text-[10px] text-slate-400 mt-1.5 flex items-center justify-between">
-                    <span>Tautan aktif</span>
+                    <span>Tautan &amp; kontak aktif</span>
                     <span class="text-sky-600 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Lihat &rarr;</span>
                 </div>
             </div>
         </a>
 
-        <!-- Card 4: Tema & Warna (Emerald) -->
-        <a href="{{ route('admin.settings.index') }}" class="kiw-kpi-card rounded-xl p-3.5 flex flex-col justify-between group">
+        <!-- Card 3: Tema & Warna (Emerald) -->
+        <a href="{{ route('admin.settings.index') }}" class="kiw-kpi-card rounded-xl p-4 flex flex-col justify-between group">
             <div class="absolute top-0 left-0 right-0 h-[2.5px] bg-emerald-400"></div>
             <div class="flex items-center justify-between">
-                <div class="w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-100 text-emerald-500 flex items-center justify-center">
+                <div class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100 text-emerald-500 flex items-center justify-center">
                     <i data-lucide="palette" class="w-3.5 h-3.5"></i>
                 </div>
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 ring-3 ring-emerald-50"></span>
             </div>
             <div class="mt-2">
                 <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400">Tema &amp; Warna</div>
-                <div class="font-display text-xs font-bold text-slate-900 mt-1 truncate">{{ $presetLabel }}</div>
+                <div class="font-display text-sm font-bold text-slate-900 mt-1 truncate">{{ $presetLabel }}</div>
             </div>
             <div class="mt-2.5">
                 <div class="w-full h-1 rounded-full bg-slate-100 overflow-hidden">
                     <div class="h-full rounded-full bg-emerald-400" style="width: 100%;"></div>
                 </div>
                 <div class="text-[10px] text-slate-400 mt-1.5 flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-full border border-slate-200" style="background-color: {{ $primaryHex }};"></span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full border border-slate-200" style="background-color: {{ $primaryHex }};"></span>
                         <span class="font-mono">{{ $primaryHex }}</span>
                     </span>
                     <span class="text-emerald-600 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Ubah &rarr;</span>
-                </div>
-            </div>
-        </a>
-
-        <!-- Card 5: Kartu Nonaktif (Violet) -->
-        <a href="{{ route('admin.slides.index') }}" class="kiw-kpi-card rounded-xl p-3.5 flex flex-col justify-between group">
-            <div class="absolute top-0 left-0 right-0 h-[2.5px] bg-violet-400"></div>
-            <div class="flex items-center justify-between">
-                <div class="w-6 h-6 rounded-lg bg-violet-50 border border-violet-100 text-violet-500 flex items-center justify-center">
-                    <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
-                </div>
-                <span class="w-1.5 h-1.5 rounded-full bg-violet-400 ring-3 ring-violet-50"></span>
-            </div>
-            <div class="mt-2">
-                <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400">Nonaktif</div>
-                <div class="font-display text-xl font-bold text-slate-900 mt-0.5 leading-tight">{{ $inactiveSlidesCount }}</div>
-            </div>
-            <div class="mt-2.5">
-                <div class="w-full h-1 rounded-full bg-slate-100 overflow-hidden">
-                    @php $inactivePct = $totalSlides > 0 ? round(($inactiveSlidesCount / $totalSlides) * 100) : 0; @endphp
-                    <div class="h-full rounded-full bg-violet-400" style="width: {{ $inactivePct }}%;"></div>
-                </div>
-                <div class="text-[10px] text-slate-400 mt-1.5 flex items-center justify-between">
-                    <span>{{ $inactivePct }}% draft</span>
-                    <span class="text-violet-600 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Cek &rarr;</span>
                 </div>
             </div>
         </a>
